@@ -1,0 +1,5 @@
+:HL["/korean-automotive-kosova/_next/static/chunks/12k0b8uo30wjv.css","style"]
+:HL["/korean-automotive-kosova/_next/static/media/068feab4deafcd0f-s.p.0_kz_z3o_slvt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/korean-automotive-kosova/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"m66tk6XRsSDNs6B8Undzm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
