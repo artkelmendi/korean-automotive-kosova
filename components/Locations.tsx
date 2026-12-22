@@ -40,7 +40,7 @@ export default function Locations({ t }: { t: Dict }) {
         <p><span className="num">{t.places.hours}</span>{open !== null && <span className="status" data-open={open}>{open ? t.places.open : t.places.closed}</span>}</p>
       </div>
       {LOCATIONS.map((l) => (
-        <div className="place" key={l.city} data-wall={l.wall}>
+        <div className="place" key={l.city}>
           <h3>{l.city}</h3>
           <address>{l.address}{l.note && <small>{t.places.pump}</small>}</address>
           <a className="plate num" href={l.href}><Icon name="phone" />{l.phone}</a>

@@ -1,20 +1,20 @@
 import * as THREE from "three";
 
-/* A container ship crossing from dusk in Korea to morning off Durrës.
+/* A container ship crossing from grey dusk in Korea through the night to a pale morning off Durrës.
    Everything is geometry: hull lofted from sections, boxes instanced, sea and sky shaded. */
 
 const L = 96, B = 16, STERN = -L / 2;
-const PALETTE = ["#ff5c26", "#2146db", "#ffc02e", "#0e5a48", "#c6ccd9", "#eceef2", "#a7301a"];
+const PALETTE = ["#0c0d10", "#17191d", "#25282e", "#3c4047", "#8a9099", "#e6e8ec", "#101216"];
 
 type Key = { p: number; hor: string; zen: string; deep: string; shal: string; sun: string; el: number; az: number; key: number; fill: number; night: number };
 const SKY: Key[] = [
-  { p: 0.0, hor: "#ffa066", zen: "#3d57b8", deep: "#122a66", shal: "#3a62b5", sun: "#ffc08a", el: 11, az: 235, key: 3.0, fill: 1.1, night: 0 },
-  { p: 0.16, hor: "#cfe8f7", zen: "#2b78dd", deep: "#0a3f8f", shal: "#1f86cf", sun: "#fff3dc", el: 42, az: 150, key: 3.6, fill: 1.5, night: 0 },
-  { p: 0.4, hor: "#bfe6ee", zen: "#1f74d6", deep: "#07488a", shal: "#17a0c4", sun: "#fff6e6", el: 58, az: 120, key: 3.8, fill: 1.5, night: 0 },
-  { p: 0.51, hor: "#ff7a45", zen: "#4a3a96", deep: "#251f5c", shal: "#7a4a94", sun: "#ff9a5a", el: 7, az: 20, key: 3.0, fill: 0.8, night: 0.35 },
-  { p: 0.61, hor: "#22346e", zen: "#060a20", deep: "#050b22", shal: "#13265c", sun: "#a9c2ff", el: 30, az: 60, key: 0.9, fill: 0.45, night: 1 },
-  { p: 0.75, hor: "#ff9d62", zen: "#33489f", deep: "#152758", shal: "#46589c", sun: "#ffb780", el: 5, az: 335, key: 2.2, fill: 0.9, night: 0.4 },
-  { p: 1.0, hor: "#ffd59c", zen: "#5b9be6", deep: "#175793", shal: "#3b9ac0", sun: "#ffe2b4", el: 17, az: 325, key: 3.6, fill: 1.4, night: 0 },
+  { p: 0.0, hor: "#80868f", zen: "#15181d", deep: "#07090b", shal: "#222830", sun: "#e6eaf0", el: 11, az: 235, key: 3.0, fill: 1.0, night: 0.15 },
+  { p: 0.16, hor: "#99a0aa", zen: "#2a3038", deep: "#090c10", shal: "#2c343d", sun: "#f4f6fa", el: 40, az: 150, key: 3.4, fill: 1.2, night: 0 },
+  { p: 0.4, hor: "#8d949e", zen: "#262b33", deep: "#07090c", shal: "#27303a", sun: "#f4f6fa", el: 55, az: 120, key: 3.4, fill: 1.2, night: 0 },
+  { p: 0.51, hor: "#5b616b", zen: "#101318", deep: "#050608", shal: "#1b2027", sun: "#dfe5ee", el: 8, az: 20, key: 2.6, fill: 0.8, night: 0.4 },
+  { p: 0.61, hor: "#1c2027", zen: "#030406", deep: "#030405", shal: "#12161b", sun: "#c4d0e4", el: 30, az: 60, key: 1.2, fill: 0.5, night: 1 },
+  { p: 0.75, hor: "#747a84", zen: "#14171c", deep: "#06080a", shal: "#20262d", sun: "#eceff4", el: 6, az: 335, key: 2.4, fill: 0.9, night: 0.5 },
+  { p: 1.0, hor: "#a9afb8", zen: "#343a43", deep: "#0a0d11", shal: "#303943", sun: "#ffffff", el: 17, az: 325, key: 3.2, fill: 1.2, night: 0.1 },
 ];
 
 /** Camera path: position, look-at. Ship points to +x. */
@@ -242,7 +242,7 @@ export class JourneyScene {
       return [STERN + u * (L - 4) + rake, Y0 + v * (top(u) - Y0), s * half(u, v)] as const;
     };
     const P: number[] = [], C: number[] = [], I: number[] = [];
-    const red = new THREE.Color("#b3341c"), navy = new THREE.Color("#101a3c"), white = new THREE.Color("#eceef2");
+    const red = new THREE.Color("#2b2e34"), navy = new THREE.Color("#08090b"), white = new THREE.Color("#eceef2");
     const push = (p: readonly number[], c: THREE.Color) => { P.push(p[0], p[1], p[2]); C.push(c.r, c.g, c.b); return P.length / 3 - 1; };
     for (const s of [1, -1]) {
       for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
@@ -258,7 +258,7 @@ export class JourneyScene {
       const q = [at(0, v0, -1), at(0, v0, 1), at(0, v1, 1), at(0, v1, -1)].map((p) => push(p, c));
       I.push(q[0], q[1], q[2], q[0], q[2], q[3]);
     }
-    const deck = new THREE.Color("#8f4a36");
+    const deck = new THREE.Color("#1d2025");
     for (let i = 0; i < NX; i++) {
       const lo = (p: readonly number[]) => [p[0], p[1] - 0.7, p[2]] as const;
       const q = [at(i / NX, 1, 1), at((i + 1) / NX, 1, 1), at((i + 1) / NX, 1, -1), at(i / NX, 1, -1)].map((p) => push(lo(p), deck));
@@ -324,7 +324,7 @@ export class JourneyScene {
     }
 
     // Accommodation tower
-    const white = this.std("#f1f3f6"), dark = this.std("#141a28", { roughness: 0.2, metalness: 0.4 }), flame = this.std("#ff5c26"), steel = this.std("#c9ced8");
+    const white = this.std("#f1f3f6"), dark = this.std("#141a28", { roughness: 0.2, metalness: 0.4 }), flame = this.std("#131519"), steel = this.std("#c9ced8");
     const win = this.std("#1a2233", { roughness: 0.2, emissive: new THREE.Color("#ffd28a"), emissiveIntensity: 0 });
     this.glow.push(win);
     const S = this.ship, X = -33.5;
@@ -344,12 +344,12 @@ export class JourneyScene {
     for (const z of [-1.5, 0, 1.5]) this.box(0.7, 1.6, 0.7, dark, X - 8.6, 21.4, z, S);
     for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), markM); p.position.set(X - 8.6, 16, s * 3.27); if (s < 0) p.rotation.y = Math.PI; S.add(p); }
     // Lifeboats, hatch frames, foremast
-    for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(1.05, 3.4, 6, 14), flame); b.rotation.z = Math.PI / 2; b.position.set(X, 12.4, s * 7.7); b.castShadow = true; S.add(b); }
+    for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(1.05, 3.4, 6, 14), steel); b.rotation.z = Math.PI / 2; b.position.set(X, 12.4, s * 7.7); b.castShadow = true; S.add(b); }
     for (let b = 0; b < 8; b++) this.box(0.35, 8.5 - b * 0.55, 15 - (b > 5 ? 3 : 0), steel, -18.35 + b * 6.3, 10.5 - b * 0.25, 0, S);
     this.box(0.5, 9, 0.5, white, 40.5, 12.5, 0, S); this.box(3.4, 0.9, 3, steel, 38, 8.5, 0, S);
     // Running lights
     const lamp = (c: string, x: number, y: number, z: number) => { const m = this.std(c, { emissive: new THREE.Color(c), emissiveIntensity: 0 }); this.glow.push(m); const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), m); b.position.set(x, y, z); S.add(b); };
-    lamp("#fff2cf", 40.5, 17.2, 0); lamp("#fff2cf", X + 1, 30, 0); lamp("#35ff8a", X + 1, 22, 9.6); lamp("#ff3a2a", X + 1, 22, -9.6);
+    lamp("#fff2cf", 40.5, 17.2, 0); lamp("#fff2cf", X + 1, 30, 0); lamp("#fff2cf", X + 1, 22, 9.6); lamp("#ff3a2a", X + 1, 22, -9.6);
   }
 
   /* ---------- coasts ---------- */
@@ -385,7 +385,7 @@ export class JourneyScene {
     return g;
   }
   private quay(g: THREE.Object3D, x: number, z: number, land: 1 | -1, colors: string[]) {
-    const q = new THREE.Group(), stone = this.std("#8b909c", { roughness: 0.95 });
+    const q = new THREE.Group(), stone = this.std("#33373e", { roughness: 0.95 });
     this.box(1100, 5, 330, stone, 420 * land, 0.6, -130, q); // the pier runs back towards its own coast
     colors.forEach((c, i) => { const k = this.crane(c); k.position.set(-84 + i * 56, 3, 22); q.add(k); });
     const geo = new THREE.BoxGeometry(6, 2.5, 2.4), m4 = new THREE.Matrix4(), at: number[][] = [];
@@ -399,16 +399,16 @@ export class JourneyScene {
     q.add(im); q.position.set(x, 0, z); g.add(q);
   }
   private buildCoasts() {
-    this.quay(this.korea, -30, -66, -1, ["#ff5c26", "#2146db", "#ff5c26", "#ffc02e"]);
+    this.quay(this.korea, -30, -66, -1, ["#c3c8d0", "#24272d", "#8a9099", "#c3c8d0"]);
     const put = (g: THREE.Object3D, r: THREE.Mesh, x: number, z: number, ry: number) => { r.position.set(x, 0, z); r.rotation.y = ry; g.add(r); };
-    put(this.korea, this.ridge(900, 95, 3.1, "#3a4a86", 0.25), -160, -330, 0);
-    put(this.korea, this.ridge(1200, 150, 7.7, "#5a68a8", 0.45), -260, -480, 0.1);
+    put(this.korea, this.ridge(900, 95, 3.1, "#23272e", 0.25), -160, -330, 0);
+    put(this.korea, this.ridge(1200, 150, 7.7, "#3b4049", 0.45), -260, -480, 0.1);
     this.scene.add(this.korea);
     // Albania: mountains straight ahead, port on the port side
-    put(this.durres, this.ridge(900, 90, 11.3, "#2f5d55", 0.12), 330, 40, -Math.PI / 2);
-    put(this.durres, this.ridge(1300, 175, 5.9, "#3f6a86", 0.3), 460, -40, -Math.PI / 2);
-    put(this.durres, this.ridge(1700, 260, 2.4, "#6d8fb5", 0.5), 620, 60, -Math.PI / 2);
-    this.quay(this.durres, 190, -74, 1, ["#ffc02e", "#ff5c26", "#ffc02e", "#2146db"]);
+    put(this.durres, this.ridge(900, 90, 11.3, "#15181c", 0.12), 330, 40, -Math.PI / 2);
+    put(this.durres, this.ridge(1300, 175, 5.9, "#282c33", 0.3), 460, -40, -Math.PI / 2);
+    put(this.durres, this.ridge(1700, 260, 2.4, "#434952", 0.5), 620, 60, -Math.PI / 2);
+    this.quay(this.durres, 190, -74, 1, ["#c3c8d0", "#24272d", "#8a9099", "#c3c8d0"]);
     this.scene.add(this.durres);
   }
 

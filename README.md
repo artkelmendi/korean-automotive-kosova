@@ -8,10 +8,15 @@ One-page site. Next.js (App Router), GSAP, Three.js, Lenis.
 
 ## Changing content
 
-- **Cars, prices, phones, addresses, sale end date:** `lib/data.ts`
+- **Phones and addresses:** `lib/data.ts`
 - **Texts (Albanian and English):** `lib/i18n.ts`
-- **Car photos:** `public/cars/<id>.webp` (1500x860, transparent background) and `<id>-sm.webp` (760x436).
 - **Colours:** the variables at the top of `app/globals.css`
+- **3D car:** `components/car-scene.ts`, an original unbranded model (body lines, paint, studio lights)
 - **3D ship scene:** `components/journey-scene.ts` (`SKY` = time of day, `CAM` = camera path)
 
-Stock was taken from Instagram on 22 December 2026 and does not update by itself.
+A showcase page: no listings or prices, so nothing needs regular updating.
+
+## Publishing
+
+GitHub Pages serves the `gh-pages` branch, which holds the contents of `out/`.
+Build it with `NEXT_PUBLIC_BASE_PATH=/korean-automotive-kosova npm run build`.

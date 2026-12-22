@@ -1,72 +1,51 @@
 "use client";
-import Image from "next/image";
 import { useRef } from "react";
-import { BASE } from "@/lib/data";
 import type { Dict } from "@/lib/i18n";
-import { gsap, useGSAP, SplitText, MOTION } from "@/lib/gsap";
+import { gsap, useGSAP, SplitText, ScrollTrigger, MOTION } from "@/lib/gsap";
+import CarStage from "./CarStage";
+import { carState, type CarState } from "./car-state";
 
-/** Callouts on the X7, in % of the image box: label foot at `y`, leader line down to `to`. */
-const PINS = [
-  { x: 13, y: 20, to: 47 },
-  { x: 36, y: 8, to: 33 },
-  { x: 60, y: 10, to: 41 },
-  { x: 85, y: 16, to: 43 },
-];
-
+/** The scan turns a measured drawing into the finished car, then the camera walks round it. */
 export default function Inspection({ t }: { t: Dict }) {
   const root = useRef<HTMLElement>(null);
+  const state = useRef<CarState>(carState({ yaw: 1.05, pitch: 0.2, dist: 9.6, lookY: 0.5, shift: 0.1, scan: 0 }));
 
-  useGSAP((_, contextSafe) => {
+  useGSAP(() => {
+    const s = state.current;
+    const steps = gsap.utils.toArray<HTMLElement>(".steps li");
+    let cur = 0;
+    ScrollTrigger.create({
+      trigger: root.current, start: "top top", end: "bottom bottom",
+      onUpdate: ({ progress: p }) => {
+        const n = Math.min(steps.length - 1, Math.floor(p * steps.length));
+        if (n === cur) return;
+        const d = n > cur ? 1 : -1;
+        gsap.to(steps[cur], { autoAlpha: 0, y: -30 * d, duration: 0.25, ease: "power2.in", overwrite: true });
+        gsap.fromTo(steps[n], { autoAlpha: 0, y: 44 * d }, { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.18, ease: "expo.out", overwrite: true });
+        cur = n;
+      },
+    });
+    const wide = window.innerWidth > 820;
+    s.shift = wide ? 0.1 : 0;
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
-      SplitText.create("h2", {
-        type: "words,lines", mask: "lines", linesClass: "ln", autoSplit: true,
-        onSplit: (s) => gsap.from(s.words, { yPercent: 110, rotation: 4, duration: 1, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: root.current, start: "top 45%" } }),
-      });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 25%", end: "bottom bottom", scrub: 0.5 } })
-        .fromTo(".scan", { "--b": "0%" }, { "--b": "100%", duration: 1, ease: "none" }, 0);
-      gsap.utils.toArray<HTMLElement>(".pin").forEach((el, n) => {
-        tl.from(el, { autoAlpha: 0, y: 26, duration: 0.08, ease: "power2.out" }, PINS[n].x / 100)
-          .from(el.querySelectorAll("i.v"), { scaleY: 0, transformOrigin: "50% 0", duration: 0.08, ease: "power2.out" }, PINS[n].x / 100 + 0.03);
-      });
-      tl.to(".beam", { autoAlpha: 0, duration: 0.04 }, 0.98).to({}, { duration: 0.14 });
+      SplitText.create("h2", { type: "words,lines", mask: "lines", linesClass: "ln", autoSplit: true, onSplit: (x) => gsap.from(x.words, { yPercent: 110, duration: 1, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: root.current, start: "top 45%" } }) });
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top 30%", end: "bottom bottom", scrub: 0.6 } })
+        .fromTo(s, { scan: 0 }, { scan: 1, duration: 0.42 }, 0)
+        .fromTo(s, { yaw: 1.05, pitch: 0.2 }, { yaw: 1.57, pitch: 0.06, duration: 0.45, ease: "sine.inOut" }, 0)
+        .to(s, { yaw: 2.55, pitch: 0.16, dist: 8.4, duration: 0.3, ease: "sine.inOut" }, 0.45)
+        .to(s, { yaw: 3.0, pitch: 0.5, dist: 10, duration: 0.25, ease: "sine.inOut" }, 0.75)
+        .fromTo(s, { sweep: -0.8 }, { sweep: 1.6, duration: 1 }, 0);
     });
-    mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set(".scan", { "--b": "100%" }); gsap.set(".beam", { autoAlpha: 0 }); });
-
-    // X-ray lens under the cursor
-    const scan = root.current!.querySelector<HTMLElement>(".scan")!;
-    const lx = gsap.quickTo(scan, "--lx", { duration: 0.35, ease: "power3" });
-    const ly = gsap.quickTo(scan, "--ly", { duration: 0.35, ease: "power3" });
-    const move = contextSafe!((e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const r = scan.getBoundingClientRect();
-      lx(((e.clientX - r.left) / r.width) * 100); ly(((e.clientY - r.top) / r.height) * 100);
-    });
-    const size = (px: number) => contextSafe!((e: PointerEvent) => { if (e.pointerType !== "touch") gsap.to(scan, { "--lr": `${px}px`, duration: 0.6, ease: "expo.out" }); });
-    const on = size(135), off = size(0);
-    scan.addEventListener("pointermove", move); scan.addEventListener("pointerenter", on); scan.addEventListener("pointerleave", off);
-    return () => { scan.removeEventListener("pointermove", move); scan.removeEventListener("pointerenter", on); scan.removeEventListener("pointerleave", off); };
+    mm.add("(prefers-reduced-motion: reduce)", () => { s.scan = 1; });
   }, { scope: root, dependencies: [t], revertOnUpdate: true });
 
   return (
-    <section className="inspect" ref={root}>
+    <section className="inspect" id="check" ref={root}>
       <div className="view">
+        <CarStage state={state} />
         <h2 key={t.inspect.h}>{t.inspect.h}</h2>
-        <p className="hint">{t.inspect.lead}</p>
-        <div className="scan">
-          <Image className="lines" src={`${BASE}/cars/bmw-x7-lines.webp`} alt="" width={1500} height={860} unoptimized loading="eager" />
-          <Image className="photo" src={`${BASE}/cars/bmw-x7.webp`} alt="BMW X7 M60i" width={1500} height={860} sizes="(max-width: 820px) 116vw, 82vw" />
-          <div className="lens"><Image src={`${BASE}/cars/bmw-x7-lines.webp`} alt="" width={1500} height={860} unoptimized /></div>
-          <div className="beam" />
-          <ul className="pins">
-            {t.inspect.p.map(([h, d], n) => (
-              <li className="pin" key={h} style={{ left: `${PINS[n].x}%`, bottom: `${100 - PINS[n].y}%` }}>
-                <h3>{h}</h3><p>{d}</p>
-                <i className="v" style={{ height: `${PINS[n].to - PINS[n].y}cqh` }} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ol className="steps">{t.inspect.p.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}</ol>
       </div>
     </section>
   );

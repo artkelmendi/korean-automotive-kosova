@@ -6,11 +6,8 @@ import { MAIN_PHONE } from "@/lib/data";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import { Icon, KMark } from "./bits";
 import Hero from "./Hero";
-import Promo from "./Promo";
-import Stock from "./Stock";
 import Journey from "./Journey";
 import Inspection from "./Inspection";
-import Price from "./Price";
 import Locations from "./Locations";
 import End from "./End";
 
@@ -66,9 +63,8 @@ export default function Site() {
         </a>
         <div className="nav-r">
           <div className="plate links">
-            <a href="#stock">{t.nav.stock}</a>
+            <a href="#check">{t.nav.check}</a>
             <a href="#journey">{t.nav.journey}</a>
-            <a href="#price">{t.nav.price}</a>
             <a href="#places">{t.nav.places}</a>
             <button className="lang" lang={lang === "sq" ? "en" : "sq"} onClick={() => setLang(lang === "sq" ? "en" : "sq")} aria-label={lang === "sq" ? "Switch to English" : "Kalo në shqip"}>
               {lang === "sq" ? "EN" : "SQ"}
@@ -79,11 +75,8 @@ export default function Site() {
       </nav>
       <main id="top">
         <Hero t={t} />
-        <Promo t={t} />
-        <Stock t={t} />
-        <Journey t={t} />
         <Inspection t={t} />
-        <Price t={t} />
+        <Journey t={t} />
         <Locations t={t} />
       </main>
       <End t={t} />

@@ -1,5 +1,3 @@
-import { fmt } from "@/lib/data";
-
 export function KMark({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="185 150 250 300" fill="none" stroke="currentColor" strokeWidth="17" strokeMiterlimit="8" aria-hidden="true">
@@ -26,30 +24,5 @@ export function Icon({ name }: { name: keyof typeof PATHS }) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={PATHS[name]} />
     </svg>
-  );
-}
-
-/** Rolling digits. Keys count from the right so units stay units when the length changes. */
-export function Odometer({ value, unit = "€" }: { value: number; unit?: string }) {
-  const chars = fmt(value).split("");
-  return (
-    <>
-      <span className="odo num" aria-hidden="true">
-        {chars.map((c, i) => {
-          const key = chars.length - i;
-          return c === "." ? (
-            <span key={`s${key}`}>.</span>
-          ) : (
-            <span className="odo-d" key={key}>
-              <span style={{ transform: `translateY(${-Number(c)}em)` }}>
-                {Array.from({ length: 10 }, (_, d) => <i key={d}>{d}</i>)}
-              </span>
-            </span>
-          );
-        })}
-      </span>
-      <span aria-hidden="true">{unit}</span>
-      <span className="sr">{fmt(value)} {unit}</span>
-    </>
   );
 }

@@ -70,7 +70,7 @@ export default function Journey({ t }: { t: Dict }) {
         <canvas ref={canvas} aria-hidden="true" />
         <div className="shade" />
         <h2>{t.journey.h}</h2>
-        <ol className="steps" style={{ listStyle: "none", padding: 0 }}>
+        <ol className="steps">
           {t.journey.s.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}
         </ol>
         <div className="day num" aria-hidden="true"><span>{t.journey.day}</span><b ref={day}>0</b></div>
