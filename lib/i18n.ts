@@ -1,12 +1,13 @@
 export type Lang = "sq" | "en";
 
 const sq = {
-  nav: { check: "Kontrolli", journey: "Rruga", places: "Lokacionet", call: "Thirr", menu: "Navigimi kryesor" },
+  nav: { cars: "Veturat", check: "Kontrolli", journey: "Rruga", places: "Lokacionet", call: "Thirr", menu: "Navigimi kryesor" },
   hero: {
     l1: "Nga Korea", l2: "në Kosovë",
     lead: "Vetura të zgjedhura nga tregu korean, me kilometra të garantuara dhe transport 35⁠–⁠45 ditë.",
-    cta: "Si punojmë",
+    cta: "Shiko veturat",
   },
+  cars: { h: "Veturat", note: "Disa nga modelet që sjellim nga Korea.", ask: "Kërkoni një model tjetër? Na shkruani." },
   journey: {
     h: "Rruga e veturës suaj", day: "Dita", route: ["Korea", "Durrës", "Kosovë"],
     s: [
@@ -31,12 +32,13 @@ const sq = {
 };
 
 const en: typeof sq = {
-  nav: { check: "Inspection", journey: "Journey", places: "Locations", call: "Call", menu: "Main navigation" },
+  nav: { cars: "Cars", check: "Inspection", journey: "Journey", places: "Locations", call: "Call", menu: "Main navigation" },
   hero: {
     l1: "From Korea", l2: "to Kosovo",
     lead: "Hand-picked cars from the Korean market, with guaranteed mileage and 35⁠–⁠45 day shipping.",
-    cta: "How we work",
+    cta: "See the cars",
   },
+  cars: { h: "The cars", note: "Some of the models we bring from Korea.", ask: "Looking for another model? Write to us." },
   journey: {
     h: "Your car’s journey", day: "Day", route: ["Korea", "Durrës", "Kosovo"],
     s: [

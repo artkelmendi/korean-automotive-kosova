@@ -9,12 +9,13 @@ One-page site. Next.js (App Router), GSAP, Three.js, Lenis.
 ## Changing content
 
 - **Phones and addresses:** `lib/data.ts`
+- **Catalogue models:** `CARS` in `lib/data.ts`, images in `public/cars/<id>.webp` (1500x860, transparent) and `<id>-sm.webp` (760 wide)
 - **Texts (Albanian and English):** `lib/i18n.ts`
 - **Colours:** the variables at the top of `app/globals.css`
 - **3D car:** `components/car-scene.ts`, an original unbranded model (body lines, paint, studio lights)
 - **3D ship scene:** `components/journey-scene.ts` (`SKY` = time of day, `CAM` = camera path)
 
-A showcase page: no listings or prices, so nothing needs regular updating.
+A showcase page: the catalogue shows example models without prices, so nothing needs regular updating.
 
 ## Publishing
 

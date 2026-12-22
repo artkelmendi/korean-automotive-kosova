@@ -6,6 +6,7 @@ import { MAIN_PHONE } from "@/lib/data";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import { Icon, KMark } from "./bits";
 import Hero from "./Hero";
+import Catalogue from "./Catalogue";
 import Journey from "./Journey";
 import Inspection from "./Inspection";
 import Locations from "./Locations";
@@ -63,6 +64,7 @@ export default function Site() {
         </a>
         <div className="nav-r">
           <div className="plate links">
+            <a href="#cars">{t.nav.cars}</a>
             <a href="#check">{t.nav.check}</a>
             <a href="#journey">{t.nav.journey}</a>
             <a href="#places">{t.nav.places}</a>
@@ -75,6 +77,7 @@ export default function Site() {
       </nav>
       <main id="top">
         <Hero t={t} />
+        <Catalogue t={t} />
         <Inspection t={t} />
         <Journey t={t} />
         <Locations t={t} />

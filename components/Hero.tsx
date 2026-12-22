@@ -47,7 +47,7 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="stage"><CarStage state={state} onReady={() => reveal.current?.play()} /></div>
       <div className="hero-l"><p>{t.hero.lead}</p></div>
       <div className="hero-r">
-        <a className="plate" href="#check">{t.hero.cta}<Icon name="down" /></a>
+        <a className="plate" href="#cars">{t.hero.cta}<Icon name="down" /></a>
         <a className="plate solid num" href={MAIN_PHONE.href}><Icon name="phone" />{MAIN_PHONE.label}</a>
       </div>
     </section>
