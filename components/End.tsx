@@ -9,7 +9,8 @@ export default function End({ t }: { t: Dict }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
-      gsap.from("h2 span", { xPercent: (n) => (n ? 45 : -45), fontStretch: "62%", ease: "none", stagger: 0.08, scrollTrigger: { trigger: "h2", start: "top 100%", end: "top 45%", scrub: 0.5 } });
+      // Plays once when the footer appears. Not tied to scroll distance: the page may end before a scrub does.
+      gsap.from("h2 span", { yPercent: 45, autoAlpha: 0, fontStretch: "75%", duration: 1.2, ease: "expo.out", stagger: 0.14, scrollTrigger: { trigger: root.current, start: "clamp(top 78%)", once: true } });
       gsap.fromTo(".bigk .k", { drawSVG: "0%" }, { drawSVG: "100%", ease: "none", stagger: 0.15, scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom bottom", scrub: 0.6 } });
     });
   }, { scope: root });

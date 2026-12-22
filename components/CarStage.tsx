@@ -14,8 +14,7 @@ export default function CarStage({ state, onReady }: { state: React.RefObject<Ca
       near.disconnect();
       const { CarScene } = await import("./car-scene");
       if (dead) return;
-      try { scene = new CarScene(el, state.current); scene.setActive(seen); } catch { el.style.display = "none"; }
-      ready.current?.();
+      try { scene = new CarScene(el, state.current, ready.current); scene.setActive(seen); } catch { el.style.display = "none"; ready.current?.(); }
     }, { rootMargin: "80% 0px" });
     near.observe(el);
     const live = new IntersectionObserver(([e]) => { seen = e.isIntersecting; scene?.setActive(seen); });

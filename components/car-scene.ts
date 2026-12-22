@@ -78,7 +78,7 @@ export class CarScene {
   private env!: THREE.WebGLRenderTarget;
   private raf = 0; private active = true; private ro: ResizeObserver; private last = 0; private quality = 1; private slow = 0; private count = 0; private aspect = 1;
 
-  constructor(private canvas: HTMLCanvasElement, private s: CarState) {
+  constructor(private canvas: HTMLCanvasElement, private s: CarState, onReady?: () => void) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.localClippingEnabled = true;
 
@@ -91,10 +91,13 @@ export class CarScene {
       sp.position.set(u ? 2.34 : -2.3, u ? 0.52 : 0.76, z); sp.scale.set(w, w * 0.5, 1); sp.userData.dir = u ? 1 : -1; this.halo.push(sp); this.scene.add(sp);
     }
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas); this.resize();
-    this.raf = requestAnimationFrame(this.loop);
+    // Shaders compile in the background, so the page keeps moving meanwhile
+    const start = () => { if (this.gone) return; this.compiled = true; if (this.active) this.raf = requestAnimationFrame(this.loop); onReady?.(); };
+    this.r.compileAsync(this.scene, this.cam).then(start, start);
   }
-  setActive(on: boolean) { if (on === this.active) return; this.active = on; this.last = 0; if (on) this.raf = requestAnimationFrame(this.loop); else cancelAnimationFrame(this.raf); }
-  dispose() { this.canvas.removeEventListener("webglcontextrestored", this.studio); cancelAnimationFrame(this.raf); this.active = false; this.ro.disconnect(); this.env.dispose(); this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); for (const x of m.material ? [m.material].flat() : []) x.dispose(); }); this.r.dispose(); }
+  private compiled = false; private gone = false;
+  setActive(on: boolean) { if (on === this.active) return; this.active = on; this.last = 0; if (!this.compiled) return; if (on) this.raf = requestAnimationFrame(this.loop); else cancelAnimationFrame(this.raf); }
+  dispose() { this.gone = true; this.canvas.removeEventListener("webglcontextrestored", this.studio); cancelAnimationFrame(this.raf); this.active = false; this.ro.disconnect(); this.env.dispose(); this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); for (const x of m.material ? [m.material].flat() : []) x.dispose(); }); this.r.dispose(); }
 
   /** Also runs again if the phone drops the graphics context, which empties the baked lights. */
   private studio = () => {
