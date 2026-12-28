@@ -4,6 +4,7 @@ import { INSTAGRAM, INSTAGRAM_DM, MAIN_PHONE } from "@/lib/data";
 import type { Dict } from "@/lib/i18n";
 import { gsap, useGSAP, MOTION } from "@/lib/gsap";
 import { Icon, KMark } from "./bits";
+import DevartLine from "./DevartLine";
 
 export default function End({ t }: { t: Dict }) {
   const root = useRef<HTMLElement>(null);
@@ -26,6 +27,7 @@ export default function End({ t }: { t: Dict }) {
           <a className="plate solid" href={INSTAGRAM_DM} target="_blank" rel="noreferrer"><Icon name="chat" />{t.end.dm}</a>
         </div>
       </div>
+      <div style={{ marginTop: 20, fontSize: 15, position: "relative" }}><DevartLine heart="#ff4d4d" /></div>
     </footer>
   );
 }
